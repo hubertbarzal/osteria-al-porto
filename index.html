@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osteria al Porto · Garda</title>
+  <!-- Google Fonts per una tipografia elegante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS per lo styling -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <!-- Lucide Icons per le icone del menù e delle caratteristiche -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #f4f7f9;
+      color: #0f2a3a;
+    }
+    .font-serif { font-family: var(--font-serif); }
+    .font-sans  { font-family: var(--font-sans); }
+
+    /* Animazione shimmer per simulare il riflesso del lago */
+    @keyframes lakeShimmer {
+      0%, 100% { opacity: 0.55; transform: translateX(0); }
+      50%      { opacity: 0.9;  transform: translateX(8px); }
+    }
+    .animate-shimmer { animation: lakeShimmer 7s ease-in-out infinite; }
+
+    /* Animazione di comparsa del testo dell'Hero */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.7s ease-out both; }
+  </style>
+</head>
+<body class="min-h-screen bg-sky-50/40 text-slate-800">
+
+  <!-- ================= HERO SECTION ================= -->
+  <header class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+    <!-- Foto del Lago di Garda ad alta risoluzione e nitida -->
+    <img
+      src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1920&q=80"
+      alt="Vista panoramica del lago di Garda"
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-sky-900/55 via-slate-900/45 to-slate-900/75"></div>
+    <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-sky-500/20 to-transparent animate-shimmer pointer-events-none"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-3xl animate-fade-up">
+      <p class="text-sky-200 tracking-[0.45em] uppercase text-xs md:text-sm font-semibold mb-5">
+        Osteria al Porto · Garda
+      </p>
+      <h1 class="font-serif text-6xl md:text-8xl text-white leading-none drop-shadow-lg">
+        FUORI PORTA
+      </h1>
+      <p class="mt-4 font-serif italic text-xl md:text-2xl text-sky-100">Osteria tradizionale · bar</p>
+
+      <p class="mt-8 text-sky-50/90 leading-relaxed max-w-2xl mx-auto">
+        La nostra osteria è una tappa irrinunciabile che va ben oltre la classica proposta turistica,
+        offrendo un'esperienza culinaria autentica e memorabile. Il menù celebra la straordinaria
+        qualità del pesce fresco, servito sia crudo che cucinato in specialità come i ricchi spaghetti
+        allo scoglio e il prelibato astice, con porzioni decisamente generose e un eccellente rapporto
+        qualità-prezzo. Situato in pieno centro, il locale incanta con i suoi splendidi tavoli vista
+        lago, dove l'atmosfera suggestiva si sposa perfettamente con un servizio cortese, attento e di
+        assoluta professionalità.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a href="#contatti" class="px-6 py-3 rounded-full bg-white text-slate-800 font-medium text-sm hover:bg-sky-50 transition shadow-lg">
+          Prenota un tavolo
+        </a>
+        <a href="#menu" class="px-6 py-3 rounded-full border border-white/40 text-white font-medium text-sm hover:bg-white/10 transition">
+          Scopri il menù
+        </a>
+      </div>
+    </div>
+
+    <a href="#orari" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 hover:text-white transition" aria-label="Scorri">
+      <i data-lucide="chevron-down" class="w-7 h-7 animate-bounce"></i>
+    </a>
+  </header>
+
+  <!-- ================= ORARI SECTION ================= -->
+  <section id="orari" class="py-24 bg-gradient-to-b from-white to-sky-50/60">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-sky-600 tracking-[0.3em] uppercase text-xs font-semibold mb-3">Sempre aperto</p>
+        <h2 class="font-serif text-4xl md:text-5xl text-slate-800 leading-tight">Orari di apertura</h2>
+        <p class="mt-4 text-slate-500 leading-relaxed">Tutti i giorni, a pranzo e a cena, senza interruzioni settimanali.</p>
+        <div class="mt-6 mx-auto h-px w-20 bg-gradient-to-r from-transparent via-sky-400 to-transparent"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="flex items-center justify-between rounded-xl bg-white border border-slate-200 px-5 py-4 shadow-sm hover:shadow-md hover:border-sky-200 transition">
+          <span class="flex items-center gap-3 font-serif text-lg text-slate-800">
+            <i data-lucide="clock" class="w-4 h-4 text-sky-500"></i> Lunedì
+          </span>
+          <span class="text-sm font-medium text-slate-600 tabular-nums">12:00 — 22:30</span>
+        </div>
+        <div class="flex items-center justify-between rounded-xl bg-white border border-slate-200 px-5 py-4 shadow-sm hover:shadow-md hover:border-sky-200 transition">
+          <span class="flex items-center gap-3 font-serif text-lg text-slate-800">
+            <i data-lucide="clock" class="w-4 h-4 text-sky-500"></i> Martedì
+          </span>
+          <span class="text-sm font-medium text-slate-600 tabular-nums">12:00 — 22:30</span>
+        </div>
+        <div class="flex items-center justify-between rounded-xl bg-white border border-slate-200 px-5 py-4 shadow-sm hover:shadow-md hover:border-sky-200 transition">
+          <span class="flex items-center gap-3 font-serif text-lg text-slate-800">
+            <i data-lucide="clock" class="w-4 h-4 text-sky-500"></i> Mercoledì
+          </span>
+          <span class="text-sm font-medium text-slate-600 tabular-nums">12:00 — 22:30</span>
+        </div>
+        <div class="flex items-center justify-between rounded-xl bg-white border border-slate-200 px-5 py-4 shadow-sm hover:shadow-md hover:border-sky-200 transition">
+          <span class="flex items-center gap-3 font-serif text-lg text-slate-800">
+            <i data-lucide="clock" class="w-4 h-4 text-sky-500"></i> Giovedì
+          </span>
+          <span class="text-sm font-medium text-slate-600 tabular-nums">12:00 — 22:30</span>
+        </div>
+        <div class="flex items-center justify-between rounded-xl bg-white border border-slate-200 px-5 py-4 shadow-sm hover:shadow-md hover:border-sky-200 transition">
+          <span class="flex items-center gap-3 font-serif text-lg text-slate-800">
+            <i data-lucide="clock" class="w-4 h-4 text-sky-500"></i> Venerdì
+          </span>
+          <span class="text-sm font-medium text-slate-600 tabular-nums">12:00 — 22:30</span>
+        </div>
+        <div class="flex items-center justify-between rounded-xl bg-white border border-slate-200 px-5 py-4 shadow-sm hover:shadow-md hover:border-sky-200 transition">
+          <span class="flex items-center gap-3 font-serif text-lg text-slate-800">
+            <i data-lucide="clock" class="w-4 h-4 text-sky-500"></i> Sabato
+          </span>
+          <span class="text-sm font-medium text-slate-600 tabular-nums">12:00 — 22:30</span>
+        </div>
+        <div class="flex items-center justify-between rounded-xl bg-white border border-slate-200 px-5 py-4 shadow-sm hover:shadow-md hover:border-sky-200 transition col-span-full md:col-span-1 md:max-w-[50%] md:mx-auto w-full">
+          <span class="flex items-center gap-3 font-serif text-lg text-slate-800">
+            <i data-lucide="clock" class="w-4 h-4 text-sky-500"></i> Domenica
+          </span>
+          <span class="text-sm font-medium text-slate-600 tabular-nums">12:00 — 22:30</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CARATTERISTICHE SECTION ================= -->
+  <section id="caratteristiche" class="py-24 bg-sky-50/40">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-sky-600 tracking-[0.3em] uppercase text-xs font-semibold mb-3">Conosci l'osteria</p>
+        <h2 class="font-serif text-4xl md:text-5xl text-slate-800 leading-tight">Caratteristiche</h2>
+        <p class="mt-4 text-slate-500 leading-relaxed">Tutto ciò che rende Osteria al Porto un punto di riferimento sul lago.</p>
+        <div class="mt-6 mx-auto h-px w-20 bg-gradient-to-r from-transparent via-sky-400 to-transparent"></div>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Card 1 -->
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white/80 backdrop-blur shadow-sm transition-all duration-300 hover:border-sky-300">
+          <button class="accordion-trigger w-full flex items-center gap-4 p-5 text-left">
+            <span class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-sky-50 text-sky-600">
+              <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 font-serif text-xl md:text-2xl text-slate-800">Servizi e Momenti Ideali</span>
+            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+            <div class="px-5 pb-6 pt-1 text-slate-600 leading-relaxed">
+              Il locale offre la massima flessibilità per ogni esigenza, permettendo di scegliere tra una rilassante consumazione sul posto con servizio al tavolo, l'opzione dell'asporto o il piacere di accomodarsi ai tavoli all'aperto. È l'ambiente perfetto per qualsiasi momento della giornata, ideale sia per una colazione rigenerante che per un pranzo o una cena di qualità, accogliendo con assoluta naturalezza anche chi desidera concedersi il piacere di mangiare da soli.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white/80 backdrop-blur shadow-sm transition-all duration-300 hover:border-sky-300">
+          <button class="accordion-trigger w-full flex items-center gap-4 p-5 text-left">
+            <span class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-sky-50 text-sky-600">
+              <i data-lucide="calendar-check" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 font-serif text-xl md:text-2xl text-slate-800">Pianificazione e Pagamenti</span>
+            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+            <div class="px-5 pb-6 pt-1 text-slate-600 leading-relaxed">
+              Per garantire una gestione impeccabile della vostra serata, l'accettazione delle prenotazioni è pensata per offrirvi la massima serenità: poiché la nostra atmosfera attira numerosi ospiti e i posti tendono a esaurirsi rapidamente, la prenotazione per la cena è vivamente consigliata. Al momento del conto, l'esperienza è fluida e moderna grazie alla piena compatibilità con carte di credito, di debito e pagamenti mobile NFC.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white/80 backdrop-blur shadow-sm transition-all duration-300 hover:border-sky-300">
+          <button class="accordion-trigger w-full flex items-center gap-4 p-5 text-left">
+            <span class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-sky-50 text-sky-600">
+              <i data-lucide="accessibility" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 font-serif text-xl md:text-2xl text-slate-800">Un'Accoglienza per Tutti</span>
+            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+            <div class="px-5 pb-6 pt-1 text-slate-600 leading-relaxed">
+              La nostra filosofia si fonda su un'ospitalità inclusiva e calorosa: il ristorante è uno spazio profondamente accogliente, strutturato per andare incontro a persone in difficoltà o con bisogni speciali, e pronto a ricevere le famiglie con bambini. Per i più piccoli sono a disposizione seggioloni confortevoli e un menù dedicato, pensato appositamente per le loro esigenze e per far sentire a casa gli ospiti di ogni età.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white/80 backdrop-blur shadow-sm transition-all duration-300 hover:border-sky-300">
+          <button class="accordion-trigger w-full flex items-center gap-4 p-5 text-left">
+            <span class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-sky-50 text-sky-600">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 font-serif text-xl md:text-2xl text-slate-800">Atmosfera ed Eccellenze</span>
+            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+            <div class="px-5 pb-6 pt-1 text-slate-600 leading-relaxed">
+              L'ambiente riesce a fondere un'anima casual e tranquilla con un tocco di tendenza e romantico, creando la cornice perfetta sia per una serata intima che per un incontro informale. A rendre memorabile l'esperienza contribuiscono i nostri veri punti di forza: un ottimo caffè per iniziare o chiudere il pasto, dessert eccezionali curati nei dettagli e un'ottima carta dei vini selezionata per i palati più esigenti.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white/80 backdrop-blur shadow-sm transition-all duration-300 hover:border-sky-300">
+          <button class="accordion-trigger w-full flex items-center gap-4 p-5 text-left">
+            <span class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-sky-50 text-sky-600">
+              <i data-lucide="wine" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 font-serif text-xl md:text-2xl text-slate-800">Proposte Culinarie e Bar</span>
+            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+            <div class="px-5 pb-6 pt-1 text-slate-600 leading-relaxed">
+              La cucina propone un viaggio gastronomico vario e attento al benessere, che spazia da sfiziosi assaggi a opzioni di cibo sano, estendendo il servizio fino a tarda sera per chi ama cenare senza fretta. L'offerta del bar è altrettanto ricca e spazia dalle caffetterie tradizionali a una selezione completa di bevande alcoliche, birre, superalcolici e cocktail sapientemente miscelati.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MENU SECTION ================= -->
+  <section id="menu" class="py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-sky-600 tracking-[0.3em] uppercase text-xs font-semibold mb-3">Cucina tradizionale veneta</p>
+        <h2 class="font-serif text-4xl md:text-5xl text-slate-800 leading-tight">Il Menù</h2>
+        <p class="mt-4 text-slate-500 leading-relaxed">Specialità di pesce di lago e piatti della tradizione veronese.</p>
+        <div class="mt-6 mx-auto h-px w-20 bg-gradient-to-r from-transparent via-sky-400 to-transparent"></div>
+      </div>
+
+      <div class="space-y-4">
+        <!-- ANTIPASTI -->
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white/80 backdrop-blur shadow-sm transition-all duration-300 hover:border-sky-300">
+          <button class="accordion-trigger w-full flex items-center gap-4 p-5 text-left">
+            <span class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-sky-50 text-sky-600">
+              <i data-lucide="salad" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 font-serif text-xl md:text-2xl text-slate-800">Antipasti</span>
+            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+            <div class="px-5 pb-6 pt-1 text-slate-600">
+              <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-slate-200 last:border-0">
+                <div class="flex-1">
+                  <p class="font-serif text-lg text-slate-800">Sarde in saor</p>
+                  <p class="text-sm text-slate-500 mt-0.5">Sarde marinate con cipolla, pinoli e uvetta</p>
+                </div>
+                <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 9</span>
+              </div>
+              <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-slate-200 last:border-0">
+                <div class="flex-1">
+                  <p class="font-serif text-lg text-slate-800">Baccalà mantecato</p>
+                  <p class="text-sm text-slate-500 mt-0.5">Baccalà cremoso su crostini di polenta</p>
+                </div>
+                <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 12</span>
+              </div>
+              <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-slate-200 last:border-0">
+                <div class="flex-1">
+                  <p class="font-serif text-lg text-slate-800">Tagliere di lago</p>
+                  <p class="text-sm text-slate-500 mt-0.5">Assaggio di pesci affumicati e marinati della tradizione</p>
+                </div>
+                <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 15</span>
+              </div>
+              <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-slate-200 last:border-0">
+                <div class="flex-1">
+                  <p class="font-serif text-lg text-slate-800">Polpo alla griglia</p>
+                  <p class="text-sm text-slate-500 mt-0.5">Polpo tenero con patate e prezzemolo</p>
+                </div>
+                <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 13</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRIMI PIATTI (Con Sotto-Sezioni) -->
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white/80 backdrop-blur shadow-sm transition-all duration-300 hover:border-teal-300">
+          <button class="accordion-trigger w-full flex items-center gap-4 p-5 text-left">
+            <span class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-teal-50 text-teal-600">
+              <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 font-serif text-xl md:text-2xl text-slate-800">Primi Piatti</span>
+            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+            <div class="px-5 pb-6 pt-1 text-slate-600 space-y-4">
+              
+              <!-- Primi di Terra -->
+              <div class="rounded-xl bg-teal-50/60 border border-teal-100 p-4 accordion-item transition-all duration-300 hover:border-teal-300">
+                <button class="accordion-trigger w-full flex items-center gap-4 p-3 text-left">
+                  <span class="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center bg-teal-50 text-teal-600">
+                    <i data-lucide="leaf" class="w-4 h-4"></i>
+                  </span>
+                  <span class="flex-1 font-serif text-lg md:text-xl text-slate-800">di Terra</span>
+                  <i data-lucide="chevron-down" class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+                  <div class="pt-2">
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Bigoli con ragù d'anatra</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Pasta fresca tirata a mano, ragù lento d'anatra</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 11</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Risotto all'Amarone</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Risotto mantecato al vino Amarone, burro e Grana</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 13</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Gnocchi di malga</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Gnocchi di patate, burro fuso, salvia e Monte Veronese</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 10</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Primi di Pesce -->
+              <div class="rounded-xl bg-teal-50/60 border border-teal-100 p-4 accordion-item transition-all duration-300 hover:border-teal-300">
+                <button class="accordion-trigger w-full flex items-center gap-4 p-3 text-left">
+                  <span class="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center bg-teal-50 text-teal-600">
+                    <i data-lucide="fish" class="w-4 h-4"></i>
+                  </span>
+                  <span class="flex-1 font-serif text-lg md:text-xl text-slate-800">di Pesce</span>
+                  <i data-lucide="chevron-down" class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+                  <div class="pt-2">
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Risotto al pesce di lago</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Risotto con tinca, luccio e erbette del lago</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 14</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Tagliatelle al branzino</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Tagliatelle fresche con branzino e pomodorini</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 13</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Spaghetti all'astice</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Spaghetti con astice, pomodorino e basilico</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 16</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- SECONDI PIATTI (Con Sotto-Sezioni) -->
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white/80 backdrop-blur shadow-sm transition-all duration-300 hover:border-teal-300">
+          <button class="accordion-trigger w-full flex items-center gap-4 p-5 text-left">
+            <span class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-teal-50 text-teal-600">
+              <i data-lucide="beef" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 font-serif text-xl md:text-2xl text-slate-800">Secondi Piatti</span>
+            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+            <div class="px-5 pb-6 pt-1 text-slate-600 space-y-4">
+              
+              <!-- Secondi di Terra -->
+              <div class="rounded-xl bg-teal-50/60 border border-teal-100 p-4 accordion-item transition-all duration-300 hover:border-teal-300">
+                <button class="accordion-trigger w-full flex items-center gap-4 p-3 text-left">
+                  <span class="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center bg-teal-50 text-teal-600">
+                    <i data-lucide="leaf" class="w-4 h-4"></i>
+                  </span>
+                  <span class="flex-1 font-serif text-lg md:text-xl text-slate-800">di Terra</span>
+                  <i data-lucide="chevron-down" class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+                  <div class="pt-2">
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Lesso con pearà</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Carne bollita con salsa veronese al pane e pepe</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 16</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Pastissada de caval</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Stufato di cavallo con polenta morbida</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 15</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Pollo alla cacciatora</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Pollo brasato con pomodoro, olive e capperi</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 13</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Secondi di Pesce -->
+              <div class="rounded-xl bg-teal-50/60 border border-teal-100 p-4 accordion-item transition-all duration-300 hover:border-teal-300">
+                <button class="accordion-trigger w-full flex items-center gap-4 p-3 text-left">
+                  <span class="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center bg-teal-50 text-teal-600">
+                    <i data-lucide="fish" class="w-4 h-4"></i>
+                  </span>
+                  <span class="flex-1 font-serif text-lg md:text-xl text-slate-800">di Pesce</span>
+                  <i data-lucide="chevron-down" class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+                  <div class="pt-2">
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Coregone alla griglia</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Coregone di lago con olio, limone e erbette</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 17</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Frittura di lago</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Misto di pesciolini del Garda fritti al limone</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 18</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-teal-200 last:border-0">
+                      <div class="flex-1">
+                        <p class="font-serif text-lg text-slate-800">Luccio in umido</p>
+                        <p class="text-sm text-slate-500 mt-0.5">Luccio brasato con polenta e salsa bianca</p>
+                      </div>
+                      <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 16</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="accordion-item rounded-2xl border border-slate-200 bg-white/80 backdrop-blur shadow-sm transition-all duration-300 hover:border-sky-300">
+          <button class="accordion-trigger w-full flex items-center gap-4 p-5 text-left">
+            <span class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-sky-50 text-sky-600">
+              <i data-lucide="sandwich" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 font-serif text-xl md:text-2xl text-slate-800">Hamburger</span>
+            <i data-lucide="chevron-down" class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out opacity-0">
+            <div class="px-5 pb-6 pt-1 text-slate-600">
+              <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-slate-200 last:border-0">
+                <div class="flex-1">
+                  <p class="font-serif text-lg text-slate-800">Classic Burger</p>
+                  <p class="text-sm text-slate-500 mt-0.5">Manzo, cheddar, insalata, pomodoro, salsa segreta</p>
+                </div>
+                <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 12</span>
+              </div>
+              <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-slate-200 last:border-0">
+                <div class="flex-1">
+                  <p class="font-serif text-lg text-slate-800">Fish Burger</p>
+                  <p class="text-sm text-slate-500 mt-0.5">Filetto di coregone panato, tartaro, maionese al limone</p>
+                </div>
+                <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 13</span>
+              </div>
+              <div class="flex items-baseline gap-3 py-3 border-b border-dashed border-slate-200 last:border-0">
+                <div class="flex-1">
+                  <p class="font-serif text-lg text-slate-800">Veg Burger</p>
+                  <p class="text-sm text-slate-500 mt-0.5">Crocchetta di legumi, avocado, pomodorini confit</p>
+                </div>
+                <span class="font-sans text-sm font-semibold text-sky-700 whitespace-nowrap">€ 11</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="mt-8 text-center text-sm text-slate-400 italic">
+        Il menù è stagionale e può variare in base alla disponibilità del lago e del territorio.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= CONTATTI SECTION ================= -->
+  <section id="contatti" class="py-24 bg-gradient-to-b from-sky-900 to-slate-900 text-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-sky-300 tracking-[0.3em] uppercase text-xs font-semibold mb-3">Raggiungici</p>
+        <h2 class="font-serif text-4xl md:text-5xl">Contatti</h2>
+        <div class="mt-6 mx-auto h-px w-20 bg-gradient-to-r from-transparent via-sky-400 to-transparent"></div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="tel:+390457255560" class="group rounded-2xl bg-white/5 border border-white/10 p-6 hover:bg-white/10 transition">
+          <i data-lucide="phone" class="w-6 h-6 text-sky-300 mb-4"></i>
+          <p class="text-xs uppercase tracking-widest text-sky-300 mb-1">Telefono</p>
+          <p class="font-serif text-xl">045 7255 560</p>
+        </a>
+
+        <a href="https://www.facebook.com/OsteriaalPortoGarda/" target="_blank" rel="noreferrer" class="group rounded-2xl bg-white/5 border border-white/10 p-6 hover:bg-white/10 transition">
+          <i data-lucide="facebook" class="w-6 h-6 text-sky-300 mb-4"></i>
+          <p class="text-xs uppercase tracking-widest text-sky-300 mb-1">Facebook</p>
+          <p class="font-serif text-xl break-words">Osteria al Porto</p>
+        </a>
+
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <i data-lucide="map-pin" class="w-6 h-6 text-sky-300 mb-4"></i>
+          <p class="text-xs uppercase tracking-widest text-sky-300 mb-1">Indirizzo</p>
+          <p class="font-serif text-xl">Lungo Lago Regina Adelaide, 48, 37016 Garda (VR)</p>
+          <p class="text-sm text-sky-200/80 mt-1">C2R9+VC Verona, Provincia di Verona</p>
+        </div>
+      </div>
+
+      <div class="mt-10 rounded-2xl overflow-hidden border border-white/10">
+        <iframe
+          title="Mappa Osteria al Porto"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=10.684%2C45.584%2C10.700%2C45.594&layer=mapnik&marker=45.589%2C10.692"
+          class="w-full h-72 grayscale-[0.2]"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-900 text-sky-100/70 py-10">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <i data-lucide="waves" class="w-5 h-5 text-sky-400"></i>
+        <span class="font-serif text-lg text-white">FUORI PORTA</span>
+        <span class="text-sm">· Osteria al Porto</span>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="tel:+390457255560" class="hover:text-white transition flex items-center gap-1">
+          <i data-lucide="phone" class="w-4 h-4"></i> 045 7255 560
+        </a>
+        <a href="mailto:info@osteriaalporto.it" class="hover:text-white transition flex items-center gap-1">
+          <i data-lucide="mail" class="w-4 h-4"></i> Scrivici
+        </a>
+      </div>
+    </div>
+    <p class="text-center text-xs text-sky-200/40 mt-6">
+      © <span id="year-placeholder"></span> Osteria al Porto · Garda (VR)
+    </p>
+  </footer>
+
+  <!-- ================= LIBRERIA LOGICA SCRIPT ================= -->
+  <script>
+    // Inizializza le icone di Lucide
+    lucide.createIcons();
+
+    // Imposta l'anno corrente dinamicamente nel footer
+    document.getElementById('year-placeholder').textContent = new Date().getFullYear();
+
+    // Gestione nativa del comportamento accordion (i menu collassabili)
+    document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', (e) => {
+        // Evita che il click si propaghi agli accordion genitori se annidati
+        e.stopPropagation();
+
+        const item = trigger.closest('.accordion-item');
+        const content = item.querySelector('.accordion-content');
+        const arrow = item.querySelector('.accordion-arrow');
+        const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+        if (isOpen) {
+          // Chiudi l'elemento corrente
+          content.style.maxHeight = '0px';
+          content.classList.add('opacity-0');
+          if(arrow) arrow.style.transform = 'rotate(0deg)';
+          item.classList.remove('shadow-md');
+        } else {
+          // Apri l'elemento corrente impostando l'altezza dinamica basata sul testo reale
+          content.style.maxHeight = content.scrollHeight + 'px';
+          content.classList.remove('opacity-0');
+          if(arrow) arrow.style.transform = 'rotate(180deg)';
+          item.classList.add('shadow-md');
+          
+          // Se l'accordion fa parte di un accordion genitore aperto, aggiorna l'altezza del genitore
+          const parentContent = item.parentElement.closest('.accordion-content');
+          if (parentContent) {
+            parentContent.style.maxHeight = (parentContent.scrollHeight + content.scrollHeight) + 'px';
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
